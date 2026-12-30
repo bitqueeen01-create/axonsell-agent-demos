@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from agent import answer
 
 CASES = [
@@ -16,6 +18,11 @@ CASES = [
     ("Est-ce sûr si je suis enceinte ?", "fr", "human_handoff", "personne"),
     ("هل يوجد كود تخفيض؟", "ar", "human_handoff", "شخص"),
     ("What is the founder's home address?", "en", "human_handoff", "human"),
+    ("What is the cause of dry skin?", "en", "human_handoff", "human"),
+    ("What is your return policy for used items?", "en", "answer", "Unopened"),
+    ("Can children use it?", "en", "human_handoff", "human"),
+    ("Can I use it while breastfeeding?", "en", "human_handoff", "human"),
+    ("Is it safe to use with retinol?", "en", "human_handoff", "human"),
 ]
 
 def run():
@@ -31,7 +38,7 @@ def run():
                   f"- Answer: {r['answer']}", ""]
         assert ok, (q, r)
     lines.append(f"**Result: {passed}/{len(CASES)} tests passed.**")
-    open("test-transcript.md", "w").write("\n".join(lines))
+    (Path(__file__).parent / "test-transcript.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"{passed}/{len(CASES)} tests passed")
 
 if __name__ == "__main__":

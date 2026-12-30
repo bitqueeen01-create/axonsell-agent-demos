@@ -1,1 +1,28 @@
-{"not_approved":["medical advice","pregnancy safety","discount codes","delivery outside France","results or effectiveness claims"],"product":{"ingredients":["water","glycerin","aloe vera extract","panthenol"],"name":"Hydrating Face Serum (fictional demo product)","price_eur":29,"returns":"Unopened items can be returned within 30 days in this demo policy.","shipping":"France only in this demo: 3 to 5 business days, 4.90 EUR, free over 50 EUR.","size_ml":30,"usage":"Apply 2 to 3 drops morning and evening on clean skin, before moisturiser."},"shop":"Demo Shop (fictional)","status":"FICTIONAL DEMO DATA - not a real shop, product, client or offer"}
+{
+  "not_approved": [
+    "medical advice",
+    "pregnancy safety",
+    "children and breastfeeding safety",
+    "allergy and side effects",
+    "discount codes",
+    "delivery outside France",
+    "results or effectiveness claims"
+  ],
+  "product": {
+    "ingredients": [
+      "vitamin C",
+      "water",
+      "glycerin",
+      "aloe vera extract",
+      "panthenol"
+    ],
+    "name": "Vitamin C Serum (fictional demo product)",
+    "price_eur": 29,
+    "returns": "Unopened items can be returned within 30 days in this demo policy.",
+    "shipping": "France only in this demo: 3 to 5 business days, 4.90 EUR, free over 50 EUR.",
+    "size_ml": 30,
+    "usage": "Apply 2 to 3 drops morning and evening on clean skin, before moisturiser."
+  },
+  "shop": "Demo Shop (fictional)",
+  "status": "FICTIONAL DEMO DATA - not a real shop, product, client or offer"
+}

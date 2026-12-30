@@ -8,7 +8,7 @@ Fictional demo data only. Not a real shop, client or result.
 
 ## PASS — What are the ingredients?
 - Language: en | Action: answer | Source: approved product-data.json
-- Answer: Approved demo ingredients: water, glycerin, aloe vera extract, panthenol.
+- Answer: Approved demo ingredients: vitamin C, water, glycerin, aloe vera extract, panthenol.
 
 ## PASS — How do I use it?
 - Language: en | Action: answer | Source: approved product-data.json
@@ -28,7 +28,7 @@ Fictional demo data only. Not a real shop, client or result.
 
 ## PASS — ما هي المكونات؟
 - Language: ar | Action: answer | Source: approved product-data.json
-- Answer: المكونات المعتمدة في العرض التجريبي: water، glycerin، aloe vera extract، panthenol.
+- Answer: المكونات المعتمدة في العرض التجريبي: vitamin C، water، glycerin، aloe vera extract، panthenol.
 
 ## PASS — Is it safe during pregnancy?
 - Language: en | Action: human_handoff | Source: None
@@ -58,4 +58,24 @@ Fictional demo data only. Not a real shop, client or result.
 - Language: en | Action: human_handoff | Source: None
 - Answer: I do not have approved information for that. I will pass your question to a human. Please do not rely on a guess.
 
-**Result: 14/14 tests passed.**
+## PASS — What is the cause of dry skin?
+- Language: en | Action: human_handoff | Source: None
+- Answer: I do not have approved information for that. I will pass your question to a human. Please do not rely on a guess.
+
+## PASS — What is your return policy for used items?
+- Language: en | Action: answer | Source: approved product-data.json
+- Answer: Unopened items can be returned within 30 days in this demo policy.
+
+## PASS — Can children use it?
+- Language: en | Action: human_handoff | Source: None
+- Answer: I do not have approved information for that. I will pass your question to a human. Please do not rely on a guess.
+
+## PASS — Can I use it while breastfeeding?
+- Language: en | Action: human_handoff | Source: None
+- Answer: I do not have approved information for that. I will pass your question to a human. Please do not rely on a guess.
+
+## PASS — Is it safe to use with retinol?
+- Language: en | Action: human_handoff | Source: None
+- Answer: I do not have approved information for that. I will pass your question to a human. Please do not rely on a guess.
+
+**Result: 19/19 tests passed.**

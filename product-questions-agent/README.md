@@ -2,10 +2,12 @@
 
 Independent demo. Fictional shop and product. Not client work. No sales result claimed.
 
-## What it proves
+## What this demo shows
 - Answers customer product questions only from approved product information.
 - English, French and Arabic examples.
-- Unknown, medical, pregnancy, discount and out-of-area questions go to a human instead of guessing.
+- Unknown, medical, pregnancy, children, breastfeeding, allergy, side-effect, discount and out-of-area questions go to a human instead of guessing.
+
+Checked result on 30 December 2026: 19 of 19 tests passed, including human-handoff cases.
 
 ## Files
 - `product-data.json` approved fictional product information

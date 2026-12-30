@@ -22,10 +22,23 @@ def process(enquiry):
     if not budget: missing.append('budget')
     if not timeline: missing.append('timeline')
     summary={'language':lang,'product':product,'need':need,'budget_eur':budget.group(1).strip() if budget else None,'timeline':timeline,'missing':missing}
-    drafts={
- 'en':f"Hello, thank you for your enquiry about {product or 'your product'}. I understood you need {need or 'marketing support'}. Before a quote, could you confirm: {', '.join(missing) if missing else 'the product link and your buyer'}? This draft needs human approval before sending.",
- 'fr':f"Bonjour, merci pour votre demande concernant {product or 'votre produit'}. J'ai compris que vous avez besoin de {need or 'un accompagnement marketing'}. Avant un devis, pouvez-vous confirmer : {', '.join(missing) if missing else 'le lien produit et votre acheteur'} ? Ce brouillon nécessite une validation humaine avant envoi.",
- 'ar':f"مرحباً، شكراً لطلبك بخصوص {product or 'منتجك'}. فهمت أنك تحتاج إلى {need or 'دعم تسويقي'}. قبل إعداد عرض سعر، هل يمكنك تأكيد: {', '.join(missing) if missing else 'رابط المنتج والمشتري المستهدف'}؟ هذه المسودة تحتاج إلى موافقة بشرية قبل الإرسال."}
+    labels={
+ 'en':{'product':'the product','budget':'the budget','timeline':'the timeline','need':'a product demo video','support':'marketing support'},
+ 'fr':{'product':'le produit','budget':'le budget','timeline':'le délai','need':'une vidéo de démonstration produit','support':'un accompagnement marketing'},
+ 'ar':{'product':'المنتج','budget':'الميزانية','timeline':'الموعد','need':'فيديو عرض تجريبي للمنتج','support':'دعم تسويقي'}}
+    L=labels[lang]
+    missing_text=', '.join(L[m] for m in missing)
+    need_text=L['need'] if need else L['support']
+    if missing:
+        drafts={
+ 'en':f"Hello, thank you for your enquiry about {product or 'your product'}. I understood you need {need_text}. Before a quote, could you confirm: {missing_text}? This draft needs human approval before sending.",
+ 'fr':f"Bonjour, merci pour votre demande concernant {product or 'votre produit'}. J'ai compris que vous avez besoin de {need_text}. Avant un devis, pouvez-vous confirmer : {missing_text} ? Ce brouillon nécessite une validation humaine avant envoi.",
+ 'ar':f"مرحباً، شكراً لطلبك بخصوص {product or 'منتجك'}. فهمت أنك تحتاج إلى {need_text}. قبل إعداد عرض سعر، هل يمكنك تأكيد: {missing_text}؟ هذه المسودة تحتاج إلى موافقة بشرية قبل الإرسال."}
+    else:
+        drafts={
+ 'en':f"Hello, thank you for your enquiry about {product}. I understood you need {need_text}, with the budget and timeline noted. A human will review this draft before anything is sent.",
+ 'fr':f"Bonjour, merci pour votre demande concernant {product}. J'ai compris que vous avez besoin de {need_text}, avec le budget et le délai notés. Une personne vérifiera ce brouillon avant tout envoi.",
+ 'ar':f"مرحباً، شكراً لطلبك بخصوص {product}. فهمت أنك تحتاج إلى {need_text}، مع تسجيل الميزانية والموعد. سيتحقق شخص من هذه المسودة قبل إرسال أي شيء."}
     return {'summary':summary,'draft_reply':drafts[lang],'status':'awaiting_human_approval','sent':False}
 
 if __name__=='__main__':
